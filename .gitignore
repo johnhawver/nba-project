@@ -1,0 +1,43 @@
+# Secrets
+.env
+*.pem
+*.key
+secrets/*
+!secrets/.gitkeep
+
+# Personal build notes, not part of the submitted repo
+SPEC.md
+
+# Data
+# Raw recorder logs stay local. Scoring tables are committed so the
+# holdout can be rescored without a Kalshi key.
+data/raw/*
+!data/raw/.gitkeep
+data/parsed/*
+!data/parsed/.gitkeep
+!data/parsed/games.parquet
+!data/parsed/ratings.parquet
+!data/parsed/kalshi_morning.parquet
+data/gaps.parquet
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Model artifacts (keep FREEZE.md / config tracked when present)
+models/**/*.pkl
+models/**/*.joblib
+models/**/*.pt
+models/**/*.onnx

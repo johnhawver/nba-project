@@ -1,0 +1,25 @@
+[Unit]
+Description=Kalshi NBA game market recorder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=recorder
+Group=recorder
+WorkingDirectory=/opt/crowd-vs-stats
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/opt/crowd-vs-stats/.env
+ExecStart=/opt/crowd-vs-stats/.venv/bin/python -m recorder.kalshi
+Restart=always
+RestartSec=5
+# Crash-loop protection; still recovers after a quiet period
+StartLimitIntervalSec=300
+StartLimitBurst=20
+
+# Hardening (safe defaults for a data collector)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
